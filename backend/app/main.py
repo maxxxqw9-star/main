@@ -4,11 +4,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .core.config import settings
-from .core.database import engine, Base
+from .core.database import Base, init_db
 from .api import auth, providers, models, onboarding
-
-# Создание таблиц БД
-Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -16,6 +13,14 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
     docs_url="/api/docs",
 )
+
+
+@app.on_event("startup")
+async def startup_event():
+    """Инициализация при запуске приложения"""
+    # Создание таблиц БД
+    init_db()
+
 
 # CORS
 app.add_middleware(
