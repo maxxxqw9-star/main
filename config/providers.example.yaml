@@ -1,0 +1,109 @@
+# Пример конфигурации AI провайдеров
+# Импортируйте этот файл через UI или используйте как шаблон
+
+providers:
+  - name: "OpenAI"
+    type: "openai_compatible"
+    base_url: "https://api.openai.com/v1"
+    api_key_source: "env"
+    api_key_env: "OPENAI_API_KEY"
+    timeout: 30
+    is_active: true
+    notes: "Основной провайдер для генерации контента"
+
+  - name: "Ollama Local"
+    type: "ollama"
+    base_url: "http://localhost:11434"
+    api_key_source: "database"
+    encrypted_api_key: null
+    timeout: 60
+    is_active: false
+    notes: "Локальная модель, требует запуска Ollama"
+
+  - name: "Custom API"
+    type: "custom_http"
+    base_url: "https://your-custom-api.com/v1"
+    api_key_source: "database"
+    encrypted_api_key: null
+    timeout: 45
+    is_active: false
+    notes: "Пример кастомного HTTP провайдера"
+
+models:
+  - provider_name: "OpenAI"
+    name: "GPT-4 Turbo"
+    model_name: "gpt-4-turbo-preview"
+    context_length: 128000
+    max_tokens: 4096
+    temperature_default: 0.7
+    supports_json: true
+    supports_tools: true
+    supports_system_messages: true
+    is_active: true
+
+  - provider_name: "OpenAI"
+    name: "GPT-3.5 Turbo"
+    model_name: "gpt-3.5-turbo"
+    context_length: 16385
+    max_tokens: 4096
+    temperature_default: 0.7
+    supports_json: true
+    supports_tools: true
+    supports_system_messages: true
+    is_active: true
+
+  - provider_name: "Ollama Local"
+    name: "Llama 3"
+    model_name: "llama3"
+    context_length: 8192
+    max_tokens: 2048
+    temperature_default: 0.7
+    supports_json: false
+    supports_tools: false
+    supports_system_messages: true
+    is_active: false
+
+task_assignments:
+  default_model_id: null
+  idea_generator_model_id: null
+  script_generator_model_id: null
+  video_prompt_generator_model_id: null
+  analytics_generator_model_id: null
+  insight_generator_model_id: null
+  metadata_generator_model_id: null
+  moderation_checker_model_id: null
+  content_planner_model_id: null
+
+video_ai_profiles:
+  - name: "Runway Gen-2"
+    provider_family: "runway"
+    prompt_style: "cinematic"
+    negative_prompt_template: "blurry, low quality, distorted, ugly"
+    duration_min_sec: 10
+    duration_max_sec: 18
+    aspect_ratio_default: "9:16"
+    style_notes: "Кинематографичный стиль, плавные движения"
+    constraints: "Максимум 18 секунд"
+    is_active: true
+
+  - name: "Pika Labs"
+    provider_family: "pika"
+    prompt_style: "animated"
+    negative_prompt_template: "static, no motion, blurry"
+    duration_min_sec: 8
+    duration_max_sec: 12
+    aspect_ratio_default: "9:16"
+    style_notes: "Анимированный стиль, хорошо для мемов"
+    constraints: "Короткие ролики"
+    is_active: true
+
+  - name: "Stable Video Diffusion"
+    provider_family: "stability"
+    prompt_style: "realistic"
+    negative_prompt_template: "cartoon, animated, drawing"
+    duration_min_sec: 8
+    duration_max_sec: 60
+    aspect_ratio_default: "9:16"
+    style_notes: "Фотореалистичный стиль"
+    constraints: "Требует четких промтов"
+    is_active: true
