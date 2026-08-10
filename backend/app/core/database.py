@@ -27,3 +27,8 @@ def get_db():
         yield db
     finally:
         db.close()
+
+
+def init_db():
+    """Инициализация БД - создание таблиц"""
+    Base.metadata.create_all(bind=engine)
